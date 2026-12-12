@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#211d18">
+<title>Sign in — Sunaar Live Stock</title>
+<link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Marcellus&display=swap">
+<link rel="stylesheet" href="/login.css">
+</head>
+<body>
+<main class="stage">
+  <picture class="backdrop" aria-hidden="true">
+    <source media="(max-width: 720px)" srcset="/brand/login-hero-mobile.webp">
+    <img src="/brand/login-hero.webp" alt="">
+  </picture>
+
+  <section class="card" aria-labelledby="title">
+    <img class="logo" src="/brand/sunaar-brand-lockup.png" alt="Sunaar The Jeweller" width="162" height="125">
+    <h1 id="title">Live stock</h1>
+    <p class="lede">Every piece in every Sunaar showroom, with photos. Sign in with the user ID given to you.</p>
+
+    <form id="form" novalidate>
+      <label class="field">
+        <span>User ID</span>
+        <input id="user" name="user" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+      </label>
+      <label class="field">
+        <span>Password</span>
+        <span class="pw">
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+          <button type="button" id="reveal" class="reveal" aria-controls="password" aria-pressed="false">Show</button>
+        </span>
+      </label>
+      <label class="remember"><input id="remember" type="checkbox"> Keep me signed in on this device</label>
+      <p id="error" class="error" role="alert" hidden></p>
+      <button id="submit" class="submit" type="submit">Sign in</button>
+    </form>
+
+    <p class="foot">For Sunaar staff only. Ask your manager if you need a user ID.</p>
+  </section>
+</main>
+<script src="/login.js" type="module"></script>
+</body>
+</html>

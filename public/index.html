@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sunaar — Live Stock</title>
+<link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Marcellus&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <img class="lockup" src="/brand/sunaar-brand-lockup.png" alt="Sunaar The Jeweller" width="62" height="48">
+    <div>
+      <h1>Live stock</h1>
+      <p id="status" class="status">Connecting…</p>
+    </div>
+  </div>
+  <div class="search">
+    <input id="q" type="search" placeholder="Search tag ID, product or category" autocomplete="off">
+  </div>
+  <div class="tools">
+    <select id="sort" aria-label="Sort">
+      <option value="tag">Tag ID</option>
+      <option value="weight-desc">Weight: high → low</option>
+      <option value="weight-asc">Weight: low → high</option>
+    </select>
+    <button id="refresh" class="ghost" title="Fetch stock again from JewelDB">Refresh</button>
+    <button id="toggleFilters" class="ghost only-mobile">Filters</button>
+    <div class="account">
+      <button id="accountBtn" class="avatar" aria-haspopup="true" aria-expanded="false" title="Account"></button>
+      <div id="accountMenu" class="account-menu" hidden>
+        <p>Signed in as <b id="whoami"></b></p>
+        <button id="logout" class="link">Sign out</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside id="filters" class="filters">
+    <div class="filters-head">
+      <h2>Filters</h2>
+      <span><button id="clear" class="link">Clear all</button> <button id="closeFilters" class="link only-mobile">Done</button></span>
+    </div>
+
+    <section class="group" data-facet="branch">
+      <h3>Showroom</h3>
+      <div class="chips" id="f-branch"></div>
+    </section>
+
+    <section class="group" data-facet="category">
+      <h3>Category</h3>
+      <div class="checks" id="f-category"></div>
+    </section>
+
+    <section class="group" data-facet="product">
+      <h3>Subcategory <span id="sub-hint" class="hint"></span></h3>
+      <input class="mini-search" data-for="f-product" placeholder="Find subcategory… (ring, bangle, chain)">
+      <div class="checks tall" id="f-product"></div>
+    </section>
+
+    <section class="group">
+      <div class="group-head">
+        <h3>Weight (g)</h3>
+        <div class="seg" role="group" aria-label="Weight type">
+          <button type="button" data-basis="nw">Net</button>
+          <button type="button" data-basis="gw">Gross</button>
+        </div>
+      </div>
+      <div class="chips" id="f-weight"></div>
+      <div class="range">
+        <input id="minW" type="number" min="0" step="0.1" placeholder="Min" inputmode="decimal">
+        <span>–</span>
+        <input id="maxW" type="number" min="0" step="0.1" placeholder="Max" inputmode="decimal">
+      </div>
+    </section>
+
+    <section class="group" data-facet="karat">
+      <h3>Karat / Purity</h3>
+      <div class="chips" id="f-karat"></div>
+    </section>
+
+    <section class="group" data-facet="mfg">
+      <h3>Manufacturing</h3>
+      <div class="checks" id="f-mfg"></div>
+    </section>
+
+    <section class="group">
+      <label class="toggle"><input id="hideMissing" type="checkbox"> Hide pieces known to have no photo</label>
+    </section>
+  </aside>
+
+  <main class="content">
+    <section id="banner" class="banner">
+      <img id="bannerImg" src="/brand/cat-all.webp" alt="">
+      <div class="banner-text">
+        <h2 id="bannerTitle">All jewellery</h2>
+        <p id="bannerSub"></p>
+      </div>
+    </section>
+    <div class="summary">
+      <div id="count" class="count"></div>
+      <div id="active" class="active-filters"></div>
+    </div>
+    <div id="grid" class="grid"></div>
+    <div id="more" class="more"></div>
+    <div id="empty" class="empty" hidden></div>
+  </main>
+</div>
+
+<dialog id="detail">
+  <div class="detail">
+    <button class="close" data-close aria-label="Close">×</button>
+    <div class="detail-img"><img id="d-img" alt=""><div id="d-noimg" class="noimg big" hidden>No photo in JewelDB</div></div>
+    <div class="detail-info">
+      <p id="d-branch" class="eyebrow"></p>
+      <h2 id="d-title"></h2>
+      <p id="d-tag" class="tagline"></p>
+      <dl id="d-key" class="keyfacts"></dl>
+      <details>
+        <summary>All fields from JewelDB</summary>
+        <table id="d-raw" class="raw"></table>
+      </details>
+    </div>
+  </div>
+</dialog>
+
+<script src="app.js" type="module"></script>
+</body>
+</html>
